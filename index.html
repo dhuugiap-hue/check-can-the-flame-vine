@@ -428,7 +428,7 @@ header{border-bottom:3px solid var(--gold)}.lay .chip{border-color:#ffffff38}
 <script>
 /* Bản GitHub: thay kho dữ liệu trên Claude bằng Google Sheet (Apps Script) của anh Giáp */
 (function(){
-const API='',coApi=/^https?:/.test(API),SUBS={},ERRS=[];
+const API='https://script.google.com/macros/s/AKfycbwvEOtnBJ_wXDJ44Qc3MIINqq4jiOxZwhxb_Ox9reUwlecJVVYoRniIGHaUR6lSQ4RI/exec',coApi=/^https?:/.test(API),SUBS={},ERRS=[];
 let cache=null,dang=null,dau=null,gom=null;
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const tokOf=async k=>k?hex(await crypto.subtle.digest('SHA-256',await crypto.subtle.exportKey('raw',k))):'';

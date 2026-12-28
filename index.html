@@ -1290,7 +1290,7 @@ function parsePaste(txt){
  return [...out.values()];
 }
 // chưa mở khoá nguồn thì không biết nguồn của căn cũ -> khớp theo mã căn
-const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&(srcLocked()?!u.ban:(u.src||'')===nguon));
+const findEx=(r,nguon)=>units.find(u=>u.ma===r.ma&&!srcLocked()&&(u.src||'')===nguon)||units.find(u=>u.ma===r.ma&&(srcLocked()?!u.ban:!u.src));
 const pasteLocked=()=>srcLocked()&&!pubOk();
 $('pTxt').addEventListener('input',()=>{
  parsed=parsePaste($('pTxt').value);

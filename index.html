@@ -6,7 +6,7 @@
 <title>Check căn The Flame Vine</title>
 <meta name="claude:search" content="Ứng dụng tra cứu căn hộ The Flame Vine (Hinode Royal Park) của GiápHomes, có hai giao diện. Toà nhà 3D: gõ mã căn hoặc bấm vào toà để xem vị trí, view ban công, đi lại trong căn hộ như xem nhà thật và ảnh toàn cảnh 360 độ, không hiện giá. Mặt bằng 2D: số căn còn hàng theo trục, giá theo cách thanh toán, bộ lọc và biểu đồ giá theo ngày. Giống một bảng hàng bất động sản kèm nhà mẫu 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f5f5,#0c1416);--card:light-dark(#fff,#142023);--ink:light-dark(#14252a,#eef3f3);--mut:light-dark(#53646a,#a7b8bb);
@@ -250,47 +250,195 @@ header{border-bottom:3px solid var(--gold)}.lay .chip{border-color:#ffffff38}
 .ch3p{background:linear-gradient(#0b222600,#0b2226d9 60%)}.ch3p small{color:#e3ecec}
 #lenDau{background:var(--navy)}
 @media(max-width:600px){.chonk button{padding:10px 12px}}
+/* ===== một khung hình 28/12: trang chủ + các phần đổi tại chỗ, không cuộn trang ===== */
+html{height:100%;overflow:hidden;background:#071d21}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;position:relative}
+header{flex:none;position:relative;z-index:6}
+.hd,body.doc .hd{max-width:none;height:58px;padding:0 18px;flex-wrap:nowrap;justify-content:space-between;gap:16px}
+.ve{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;color:#fff;font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.hd .ve img{height:38px}
+.tel{flex-direction:row;align-items:center;gap:14px;width:auto}.tel b{font-size:19px}.tel span{white-space:nowrap}
+main,body.doc main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:0;position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.row2{display:contents!important}
+.filters,.mapbox,.panel,.can3,.rep,.guide,.nha{margin:0!important;border:0!important;border-radius:0!important;max-width:none!important;min-height:0}
+main>.filters,.panel,body .can3,main>.rep,main>.guide,.nha,.mapbox{display:none!important}
+footer,body.doc footer{flex:none;max-width:none;width:100%;margin:0;padding:3px 18px!important;min-height:38px;border-top:1px solid var(--line);background:var(--card);flex-wrap:nowrap}
+footer .fb{display:none}footer>span:last-child{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}footer .btn{min-height:30px;padding:3px 12px;font-size:13px}
+
+/* thanh chuyển phần */
+#dh{display:flex;z-index:7}
+#dh button{background:none;border:0;color:#c9d8da;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#dh svg,.nh2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#dh button[aria-current=page]{color:#fff}
+.ngang #dh{position:absolute;top:0;left:50%;transform:translateX(-50%);height:58px}
+.ngang #dh button{padding:0 17px;box-shadow:inset 0 -3px transparent}.ngang #dh button[aria-current=page]{box-shadow:inset 0 -3px var(--gold);background:#ffffff12}
+@media(hover:hover){#dh button:hover{color:#fff}}
+.ngang #dh svg{display:none}
+@media(max-width:1240px){.ngang .ve span{display:none}}@media(max-width:1000px){.ngang .tel b{font-size:16px}.ngang #dh button{padding:0 11px;font-size:14px}}
+
+/* chung cho 2D và 3D */
+.t-3d .mapbox,.t-2d .mapbox{display:flex!important;flex-direction:column;padding:0;position:relative;overflow:hidden;width:100%!important}
+.mapbox .zoom{flex:none;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mapbox .zoom .chip{white-space:nowrap;flex:none;padding:5px 12px;min-height:34px}
+.t-3d .zoom,.t-nha .zoom,.t-3d .mz,.t-nha .mz,.t-3d #bHien,.t-nha #bHien{display:none!important}
+.mapbox svg#map{flex:1;min-height:0;height:0;touch-action:none;background:light-dark(#d3dcc9,#13211f);cursor:grab}
+.mapbox #m3{flex:1;min-height:0;border-radius:0}
+#m3 .m3v,body.k3.ngang #m3 .m3v,body.doc #m3 .m3v{height:100%;min-height:0;position:absolute;inset:0}
+#bLoc,.lct{display:none}
+.mz{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card);border-radius:3px}.mz button{width:42px;height:42px;border:0;background:none;font-size:22px;font-weight:500;line-height:1}.mz button+button{border-top:1px solid var(--line)}
+.mapbox #bHien{display:block;position:absolute;left:14px;bottom:14px;width:auto;margin:0;background:var(--card);z-index:3}
+.mapbox .fbar{display:none;position:absolute;left:14px;bottom:62px;z-index:3;max-width:min(560px,calc(100% - 90px));max-height:calc(100% - 130px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:3px;margin:0;padding:10px 14px;box-shadow:0 10px 30px #0003}
+.t-2d .mapbox.mo .fbar{display:block}
+
+.ngang .mapbox #bHien{left:auto;right:12px;top:8px;bottom:auto;min-height:34px;padding:4px 12px}.ngang .mapbox .fbar{left:auto;right:12px;top:52px;bottom:auto}
+
+/* Toà nhà 3D */
+.ngang.t-3d main{grid-template-columns:minmax(0,1fr) 312px}
+.t-3d .can3{display:block!important;overflow:auto;padding:18px;border-left:1px solid var(--line)!important}
+#m3 .m3g{right:76px}#m3 .m3t{max-height:340px}
+#m3 .m3k{position:absolute;left:12px;bottom:12px;width:min(400px,calc(100% - 84px));background:#fffffff7;box-shadow:0 8px 28px #0004;border-radius:3px}
+
+/* Mặt bằng 2D */
+.ngang.t-2d main{grid-template-columns:268px minmax(0,1fr) 340px}@media(max-width:1100px){.ngang.t-2d main{grid-template-columns:226px minmax(0,1fr) 268px}}
+body.t-2d main>.filters{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:0 16px;overflow:auto;border-right:1px solid var(--line)!important;background:var(--card)}
+body main>.filters>.grp{flex:none!important;width:100%!important;border:0;border-radius:0;padding:9px 0;border-bottom:1px solid var(--line);gap:6px}
+body main>.filters>.grp>label:first-child{flex:0 0 100%;min-width:0;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600}
+body main>.filters>.grp .ck{margin:0}body main>.filters>.grp select{max-width:100%}body main>.filters #fQ{flex:1;max-width:none}
+body main>.filters>.grp:has(#fQ){order:-1}
+body main>.filters>.grp.xong{position:sticky;bottom:0;background:var(--card);border:0;padding:10px 0;z-index:1}body main>.filters #bFind{width:100%;min-height:42px;font-size:14px}
+body main>.filters .them{display:flex!important}body main>.filters #bThem{display:none!important}body main>.filters .note{order:9;padding:2px 0 14px;font-weight:500;line-height:1.45}
+.t-2d .panel:not([hidden]){display:flex!important;position:static;max-height:none!important;height:100%;padding:16px;border-left:1px solid var(--line)!important}
+.t-2d .list{flex:1;min-height:0}
+
+/* Giá theo ngày, Hướng dẫn */
+body.t-gia main>.rep{display:flex!important;overflow:auto;padding:22px clamp(16px,4vw,56px);gap:12px;height:100%}
+body.t-gia .rep.rong #chart,body.t-gia .rep.rong .scroll,body.t-gia .rep.rong .grp{display:none}
+.ngang.t-gia .rep:not(.it1) #chart{flex:1 0 230px;height:auto;min-height:230px}.ngang.t-gia .rep .scroll{flex:0 1 auto;max-height:190px;overflow:auto}
+body.t-hd main>.guide{display:block!important;overflow:auto;padding:26px clamp(16px,4vw,56px);height:100%}
+body.t-hd .guide ul{display:block!important;max-width:none;columns:2 420px;column-gap:48px}.guide li{break-inside:avoid;margin:0 0 10px}.guide #bHd{display:none!important}
+
+/* ===== trang chủ: hình chủ đầu tư, hai nút lớn, tìm mã, liên hệ ===== */
+.t-nha header,.t-nha #dh,.t-nha footer{display:none!important}
+.nha{color:#fff;position:relative;overflow:hidden;background:#0b2a2f}body.t-nha .nha{display:grid!important}
+.nhb{display:block;min-width:0;min-height:0;position:relative}.nhb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nht{display:flex;flex-direction:column;justify-content:space-between;min-height:0;min-width:0}
+.nha h1{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}.nhk{margin:12px 0 0;font-size:18px;font-weight:600;color:#f3c48d}
+.nh2{display:grid;gap:10px}.nh2>button{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;text-align:left;border:0;border-radius:3px;padding:16px 18px;background:#fff;color:#14252a;transition:background .15s}
+.nh2>button svg{grid-row:1/3;width:32px;height:32px;stroke-width:1.4}.nh2>button b{font-size:21px;line-height:1.25;font-weight:700}.nh2>button span{font-size:15px;line-height:1.35;color:#43565c}
+.nh2>button:first-child{background:var(--gold)}.nh2>button:first-child span{color:#2f210c}
+@media(hover:hover){.nh2>button:hover{background:#e6eeee}.nh2>button:first-child:hover{background:#eb9b49}.nhn button:hover{background:#ffffff26}}
+.nhf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 10px;align-items:center;margin-top:6px}.nhf label{font-size:15px;font-weight:600;white-space:nowrap}.nhf input{min-width:0;height:46px;background:#fff;color:#14252a;border:0;font-size:16px;font-weight:600;border-radius:3px}.nhf button{height:46px;border:1px solid #ffffff66;background:none;color:#fff;border-radius:3px;font-weight:700;font-size:15px;padding:0 14px;white-space:nowrap}
+.nhf p{grid-column:1/-1;margin:8px 0 0;font-size:14px;color:#f3c48d}.nhf p:empty{display:none}.nhf p button{height:36px;margin:0 6px 4px 0;padding:0 10px}
+.nhn{display:flex;gap:8px}.nhn button{flex:1;border:1px solid #ffffff4d;background:#ffffff12;color:#fff;border-radius:3px;min-height:46px;padding:0 8px;font-size:15px;font-weight:600;white-space:nowrap}
+.nh3{display:flex;gap:16px;align-items:center}.nh3 img{background:#fff;border-radius:3px;padding:5px;width:96px;height:96px;flex:none}
+.nh3 div{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 14px;align-items:center}.nh3 b{grid-column:1/-1;font-size:18px;line-height:1.3}.nh3 span{grid-column:1/-1;font-size:14px;color:#c9d8da}
+.nh3 a{text-decoration:none;white-space:nowrap}.nh3 .so{font-size:22px;font-weight:700;color:#f3b76e}.nh3 .za{font-size:15px;font-weight:700;background:#0068ff;color:#fff;border-radius:3px;padding:8px 14px}
+.nhg{position:absolute;right:12px;bottom:8px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
+.ngang.t-nha .nha{grid-template-columns:clamp(430px,38%,580px) minmax(0,1fr)}.ngang .nhb{order:2}.ngang .nhb img{object-position:70% 50%}
+.tinh{margin:0!important;font-size:14px;line-height:1.5;color:var(--ink)!important}.tinh:empty{display:none}.fm label:not([style]){justify-content:space-between}
+.ngang .nht{padding:clamp(18px,4.4vh,44px) clamp(24px,3.2vw,52px);gap:14px;overflow:auto}
+.ngang .nh1 img{height:58px;display:block;margin-bottom:clamp(14px,5vh,52px)}.ngang .nha h1{font-size:clamp(38px,4.2vw,64px)}
+
+/* gợi ý lần đầu, nút góc nhìn, ô căn */
+.goi{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;pointer-events:none;background:#0b2226e6;color:#fff;font-size:15px;font-weight:600;padding:11px 18px;border-radius:3px;text-align:center;width:max-content;max-width:calc(100% - 150px)}.goi[hidden],.t-3d #goi2,.t-2d #goi3{display:none!important}
+#m3 .m3k:not([hidden])~.goi,#m3:has(.m3k:not([hidden])) .goi{display:none}
+.m3g:not(.mo) #bQuanh~button{display:none}#bQuanh::after{content:' ▾'}.m3g.mo #bQuanh::after{content:' ▴'}
+.it .ds a{display:inline-flex;align-items:center;min-height:36px;margin:8px 6px 0 0;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}@media(hover:hover){.it .ds a:hover{border-color:var(--gold)}}
+.cach{margin:0 0 14px;padding:0 0 0 20px;font-size:15px;line-height:1.5}.cach li{margin:0 0 10px}.list>.btn{min-height:46px;flex:none}
+.tel a+a,.zalo{text-decoration:none!important}.zalo{background:#0068ff;color:#fff!important;font-weight:700;font-size:14px;border-radius:3px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}.goid i,.nh3 .so i{display:none;font-style:normal}.ng{display:block}
+footer #bAdmin{background:none;border-color:var(--line);color:var(--mut);font-weight:600}.lay .chip[aria-pressed=true]{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--mut)!important}
+
+/* ===== khung dọc (điện thoại, hoặc chọn Dọc 9:16 trên máy tính) ===== */
+body.doc{width:min(100vw,56.25vh);width:min(100vw,56.25dvh);margin:0 auto}
+@media(max-width:760px){body.doc{width:100%}}
+.doc .hd{height:52px!important;padding:0 14px!important}.doc .hd .ve img{height:32px}.doc .ve{font-size:16px;gap:10px}.doc .tel{width:auto}.doc .tel b{font-size:16px}
+.doc #dh{order:9;background:#0b2a2f;flex:none;padding-bottom:env(safe-area-inset-bottom)}.doc #dh button{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:11px;letter-spacing:-.02em;min-height:56px;padding:0;box-shadow:inset 0 3px transparent}.doc #dh button[aria-current=page]{box-shadow:inset 0 3px var(--gold);background:#ffffff12}
+body.doc footer{display:none}body.doc.t-hd footer,body.doc.t-gia footer{display:flex}
+.doc.t-3d main{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+.doc.t-3d .can3{order:-1;padding:10px 12px;max-height:58vh;border:0!important;border-bottom:1px solid var(--line)!important}.doc .can3 h2,.doc .can3 #c3h{display:none}.doc .c3d{margin-top:4px}
+.doc #m3 .m3g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;left:0;padding:0 10px;right:64px}.doc .m3g button{flex:none;white-space:nowrap;font-size:13px}
+.doc #m3 .m3t{max-height:230px;width:42px;font-size:11px}
+.doc #m3 .m3k{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:12px 14px 14px}
+.doc #bLoc{display:inline-flex;background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}.doc .zoom .lb{display:none}
+.doc .mapbox .zoom .chip{min-height:40px;font-size:13.5px;padding:5px 11px}
+body.doc.t-2d:not(.loc) main>.filters{display:none!important}
+body.doc.loc main>.filters{position:absolute;inset:0;z-index:8;border:0!important}.doc .lct{display:flex;order:-2;justify-content:space-between;align-items:center;padding:12px 0 4px;position:sticky;top:0;background:var(--card);z-index:1}.doc .lct b{font-size:20px}
+.doc main>.filters .chip,.doc main>.filters .btn,.doc main>.filters input:not([type=checkbox]),.doc main>.filters select{min-height:42px;font-size:15px}
+.doc main>.rep>*{flex:none}
+.doc.t-2d .panel:not([hidden]){position:absolute;top:auto;left:0;right:0;bottom:0;height:auto;max-height:74%!important;z-index:6;border:0!important;border-top:3px solid var(--gold)!important;box-shadow:0 -12px 34px #0005;padding:14px}
+body.doc .tip.sheet{position:absolute}
+.doc.t-2d:has(.panel:not([hidden])) .mz,.doc.t-2d:has(.panel:not([hidden])) #bHien{visibility:hidden}
+/* trang chủ dọc: tên, hình, nút, liên hệ xếp từ trên xuống */
+.doc.t-nha .nha{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}.doc .nht{display:contents}.doc .nhb{grid-row:2;margin-top:-34px}.doc .nhb img{object-position:48% 50%}
+.doc .nh1{grid-row:1;z-index:1;padding:14px 18px 40px;background:linear-gradient(#0b2a2f 62%,#0b2a2f00)}.doc .nh1 img{height:36px}.doc .nha h1{font-size:clamp(32px,10.4vw,42px);margin-top:12px}.doc .nhk{margin-top:6px;font-size:16px}
+.doc .nh2{grid-row:3;padding:14px 16px 12px;grid-template-columns:1fr 1fr;gap:10px}.doc .nh2>button{grid-template-columns:1fr;row-gap:3px;padding:12px;align-content:start}.doc .nh2>button svg{grid-row:auto;width:28px;height:28px;margin-bottom:4px}.doc .nh2>button b{font-size:18px}.doc .nh2>button span{font-size:14px;line-height:1.35}
+.doc .nhn,.doc .nhf{grid-column:1/-1}.doc .nhf{margin:0;grid-template-columns:minmax(0,1fr) auto}.doc .nhf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.doc .nhn{gap:8px}.doc .nhn button{font-size:14px;padding:0 4px;letter-spacing:-.01em}
+.doc .nh3{grid-row:4;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ffffff2e}.doc .nh3 img{display:none}.doc .nh3 div{width:100%;grid-template-columns:auto 1fr;gap:8px 10px}.doc .nh3 b{font-size:16px;margin-bottom:-8px}.doc .nh3 span{font-size:14px}
+.doc .nh3 a{min-height:48px;display:flex!important;align-items:center;justify-content:center;padding:0 12px!important;font-size:16px!important;border-radius:3px;white-space:pre}.doc .nh3 div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.doc .nh3 .so{background:#fff;color:#14252a}.doc .nh3 .so i{display:inline}
+.doc .nhg{grid-row:2;position:relative;right:auto;bottom:auto;align-self:end;justify-self:end;padding:0 10px 6px}
+.doc .nhb,.doc .nh1,.doc .nh2,.doc .nh3,.doc .nhg{grid-column:1;min-width:0}.doc .nh3 .so i{flex:none;margin-right:5px}
+@media(max-height:700px){.doc .nh2{padding:10px 14px;gap:8px}.doc .nh2>button{padding:9px 11px}.doc .nh2>button span{font-size:13px}.doc .nhf input,.doc .nhf button,.doc .nhn button{height:42px;min-height:42px}.doc .nh3{padding-top:9px;padding-bottom:10px}.doc .nh3 a{min-height:44px;font-size:15px!important;padding:0 6px!important}}
+@media(max-width:380px){.doc .ve span{display:none}.doc #dh button{font-size:10.5px;letter-spacing:-.04em}}
+.doc .goid{border:1px solid #ffffff66;border-radius:3px;min-height:36px;padding:0 14px;display:inline-flex;align-items:center}.doc .goid b{display:none}.doc .goid i{display:inline;font-weight:700;font-size:14px}#goi2{left:auto;right:74px;transform:none}.doc .goi{max-width:calc(100% - 40px);font-size:14px}.doc #goi2{top:70px;bottom:auto;left:50%;right:auto;transform:translateX(-50%)}.doc.t-3d .goi{bottom:18px}
+@media(min-width:761px){.doc .nha h1{font-size:38px}}
+@media(max-width:1330px){.ngang .nh3{gap:12px}.ngang .nh3 img{width:84px;height:84px}.ngang .nh3 div{gap:2px 10px}.ngang .nh3 .so{font-size:20px}.ngang .nh3 .za{font-size:14px;padding:8px 10px}.ngang .nhf{grid-template-columns:minmax(0,1fr) auto}.ngang .nhf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ngang .nhn button{font-size:14px;padding:0 4px}}
+
+/* đổi ngang / dọc: chỉ trên máy tính */
+.lay{position:fixed;z-index:8;bottom:4px;left:50%;transform:translateX(-50%)}.lay .chip{min-height:30px;padding:2px 12px;font-size:12.5px;color:var(--ink);border-color:var(--line)}
+.doc .lay{left:16px;bottom:16px;transform:none;flex-direction:column}.doc .lay .chip{color:#dbe6e7;border-color:#ffffff40}
+.ngang.t-nha .lay{display:none}@media(max-width:760px){.lay{display:none!important}}
+/* màn thấp */
+@media(max-height:720px){.ngang .nh1 img{height:42px;margin-bottom:10px}.ngang .nha h1{font-size:36px}.ngang .nhk{margin-top:6px;font-size:16px}.ngang .nh2>button{padding:10px 16px}.ngang .nh3 img{width:76px;height:76px}.doc .nh2>button svg{display:none}}
 </style>
 </head>
 <body>
 <header><div class="hd">
-<img src="logo.svg" alt="GiápHomes">
-<h1>Check căn The Flame Vine<small>Tháp F1, F2 · Hinode Royal Park</small></h1>
-<div class="lay" role="group" aria-label="Giao diện"><button class="chip" data-lay="ngang" aria-pressed="false">Ngang 16:9</button><button class="chip" data-lay="doc" aria-pressed="false">Dọc 9:16</button></div>
-<div class="tel"><a href="tel:0869074386"><b>086.907.4386</b></a><a href="https://zalo.me/0869074386" target="_blank" rel="noopener"><span>Em Giáp · Nhắn Zalo</span></a></div>
+<button class="ve" data-trang="nha" aria-label="Về trang chủ"><img src="logo.svg" alt="GiápHomes"><span>The Flame Vine</span></button>
+<div class="tel"><a class="goid" href="tel:0869074386" aria-label="Gọi Em Giáp 086.907.4386"><b>086.907.4386</b><i>Gọi</i></a><a class="zalo" href="https://zalo.me/0869074386" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 </div></header>
+<nav id="dh" aria-label="Các phần của app"><button data-trang="nha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Trang chủ</span></button><button data-trang="3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-4v17M12 21V9l7 3v9M3 21h18M8 11v0M8 15v0"/></svg><span>Toà nhà 3D</span></button><button data-trang="2d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h9M13 4v16M13 15h7"/></svg><span>Mặt bằng 2D</span></button><button data-trang="gia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 3 5-7"/></svg><span>Giá theo ngày</span></button><button data-trang="hd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5v.2"/></svg><span>Hướng dẫn</span></button></nav>
 
 <main>
-<div class="chonk" role="group" aria-label="Chọn giao diện"><button data-kieu="3d" aria-pressed="false"><b>Toà nhà 3D</b><span>Vị trí, view, vào xem căn hộ</span></button><button data-kieu="2d" aria-pressed="true"><b>Mặt bằng 2D</b><span>Giá và căn đang bán</span></button></div>
-<section class="filters" aria-label="Bộ lọc">
+<section class="nha" aria-label="Trang chủ">
+ <picture class="nhb"><img src="bia_ngang.jpg" alt="The Flame Vine lúc lên đèn"></picture>
+ <div class="nht">
+ <div class="nh1"><img src="logo.svg" alt="GiápHomes"><h1>The Flame Vine</h1><p class="nhk">Hinode Royal Park, Hoài Đức, Hà Nội</p></div>
+ <div class="nh2"><button data-trang="3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8l7-4v17M12 21V9l7 3v9M3 21h18M8 11v0M8 15v0"/></svg><b>Toà nhà 3D</b><span>Ngắm toà nhà, đi trong căn hộ, xem view ban công</span></button><button data-trang="2d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h9M13 4v16M13 15h7"/></svg><b>Mặt bằng 2D</b><span id="nhC">Chọn căn đang bán và xem giá</span></button>
+  <form class="nhf" id="nhF" autocomplete="off"><label for="nhI">Đã có mã căn?</label><input id="nhI" type="text" autocapitalize="characters" spellcheck="false" placeholder="Mã căn, VD F2-1718"><button>Xem căn</button><p id="nhL" role="status"></p></form>
+  <div class="nhn"><button data-360="ngay">Ảnh 360°</button><button data-trang="gia">Giá theo ngày</button><button data-trang="hd">Hướng dẫn</button></div></div>
+ <div class="nh3"><img src="qr_zalo.png" alt="Mã QR Zalo Em Giáp" width="96" height="96"><div><b>Đỗ Hữu Giáp</b><span>GiápHomes · Tư vấn căn hộ</span><a class="so" href="tel:0869074386"><i>Gọi </i>086.907.4386</a><a class="za" href="https://zalo.me/0869074386" target="_blank" rel="noopener">Nhắn Zalo</a></div></div>
+ </div>
+</section>
+<section class="filters" aria-label="Bộ lọc"><div class="lct"><b>Bộ lọc</b><button class="btn" id="bLocX">Xong</button></div>
  <div class="grp"><label>Toà</label><span id="fToa"></span></div>
  <div class="grp"><label>Loại căn</label><span id="fLoai" class="grp"></span></div>
- <div class="grp"><label>Thanh toán</label><span id="fCs" class="grp"></span></div>
+ <div class="grp"><label>Cách thanh toán</label><span id="fCs" class="grp"></span></div>
  <div class="grp them"><label for="fVc">Ưu đãi riêng</label><select id="fVc"><option value="">Không có voucher</option><option value="w">Khách có căn The Wisteria</option><option value="l">Khách có liền kề, biệt thự HRP</option></select><label class="ck"><input type="checkbox" id="fBl"> Từ chối bảo lãnh</label></div>
  <div class="grp them"><label for="gMin">Giá (tỷ)</label><input type="number" id="gMin" step="0.1" min="0" placeholder="từ" inputmode="decimal"><span>–</span><input type="number" id="gMax" step="0.1" min="0" placeholder="đến" inputmode="decimal"></div>
  <div class="grp them"><label for="tMin">Tầng</label><input type="number" id="tMin" min="3" max="35" placeholder="từ" inputmode="numeric"><span>–</span><input type="number" id="tMax" min="3" max="35" placeholder="đến" inputmode="numeric" aria-label="Đến tầng"></div>
- <div class="grp them"><label>Khu</label><span id="fKhu" class="grp"></span></div>
- <div class="grp them"><label for="fHuong">Hướng BC</label><select id="fHuong"><option value="">Tất cả</option></select></div>
+ <div class="grp them"><label>Phía nhìn ra</label><span id="fKhu" class="grp"></span></div>
+ <div class="grp them"><label for="fHuong">Hướng ban công</label><select id="fHuong"><option value="">Tất cả</option></select></div>
  <div class="grp"><label for="fQ">Mã căn</label><input type="text" id="fQ" class="search" placeholder="Tìm mã căn, VD 1718" aria-label="Tìm mã căn"><button class="btn" id="fReset">Xoá lọc</button></div>
  <button class="btn" id="bThem" aria-expanded="false">Thêm bộ lọc: giá, tầng, hướng, ưu đãi</button>
- <div class="grp"><button class="btn pri" id="bFind" aria-pressed="false">Xem căn khớp lọc</button></div>
+ <div class="grp xong"><button class="btn pri" id="bFind" aria-pressed="false">Xem căn khớp lọc</button></div>
  <p class="note" id="nGia"></p>
 </section>
 
 <div class="row2">
 <dialog id="ch3" aria-labelledby="ch3t"><div id="ch3v" role="img" aria-label="Layout 3D căn hộ, kéo để xoay"></div><div class="ch3d"><h2 id="ch3t"></h2><p id="ch3s"></p></div><div class="m3b" aria-hidden="true"><i id="ch3b"></i><b>B</b></div><canvas id="ch3m" width="360" height="360" role="img" aria-label="Mặt bằng nhỏ: chấm cam là chỗ đang đứng, bấm để đi tới" hidden></canvas><div id="ch3j" role="group" aria-label="Đi lại" hidden><button data-phim="ArrowUp" aria-label="Đi tới">▲</button><button data-phim="ArrowLeft" aria-label="Quay trái">◀</button><button data-phim="ArrowDown" aria-label="Lùi lại">▼</button><button data-phim="ArrowRight" aria-label="Quay phải">▶</button></div><img class="lgc" src="logo_den.svg" alt="GiápHomes"><button id="ch3x">Đóng</button><div class="ch3p"><div id="ch3p"></div><small id="ch3n"></small></div></dialog>
 <section class="mapbox" aria-label="Mặt bằng tầng điển hình">
- <div class="zoom" role="group" aria-label="Phóng to mặt bằng"><span class="lb">Xem</span><button class="chip" data-zoom="all" aria-pressed="false">Toàn cảnh 4 toà</button><button class="chip" data-zoom="F1" aria-pressed="false">Tháp F1</button><button class="chip" data-zoom="F2" aria-pressed="false">Tháp F2</button></div>
+ <div class="zoom" role="group" aria-label="Phóng to mặt bằng"><button class="chip" id="bLoc" aria-expanded="false">Bộ lọc</button><span class="lb">Xem</span><button class="chip" data-zoom="all" aria-pressed="false">Toàn cảnh 4 toà</button><button class="chip" data-zoom="F1" aria-pressed="false">Tháp F1</button><button class="chip" data-zoom="F2" aria-pressed="false">Tháp F2</button></div>
  <svg id="map" viewBox="-221 -549 1492 1991" role="group" aria-label="Mặt bằng tầng điển hình tháp F1, F2"></svg>
  <div id="m3" hidden>
   <div class="m3v" id="m3v" role="img" aria-label="Mô hình 3D khu The Flame Vine, kéo để xoay"></div>
   <div class="m3w" id="m3w"><div><span id="m3wt">Đang dựng mô hình 3D, lần đầu có thể chờ vài giây…</span></div></div>
-  <div class="m3g" id="m3g"><button data-goc="tay">Từ phía hồ</button><button data-goc="nam">Từ công viên</button><button data-goc="san">Sân trong</button><button data-goc="tren">Từ trên xuống</button><button data-goc="wis">The Wisteria, NT Home</button><button data-goc="new">New City</button><button data-goc="ez">EZ Vân Canh</button><button data-goc="metro">Metro số 8 (tương lai)</button><button data-360="ngay">Toàn cảnh 360°</button></div>
+  <div class="goi" id="goi3">Kéo để xoay, lăn hoặc chụm để phóng. Bấm vào một căn để xem.</div><div class="m3g" id="m3g"><button data-goc="all">Toàn cảnh</button><button data-goc="F1">Tháp F1</button><button data-goc="F2">Tháp F2</button><button data-goc="tay">Từ phía hồ</button><button data-goc="nam">Từ công viên</button><button data-goc="san">Sân trong</button><button data-goc="tren">Từ trên xuống</button><button data-360="ngay">Ảnh 360°</button><button id="bQuanh" aria-expanded="false">Khu xung quanh</button><button data-goc="wis">The Wisteria, NT Home</button><button data-goc="new">New City</button><button data-goc="ez">EZ Vân Canh</button><button data-goc="metro">Metro số 8 (tương lai)</button></div>
   <div class="m3b" id="m3b" aria-hidden="true"><i></i><b>B</b></div>
   <label class="m3t" id="m3t"><span id="m3tn">Cả toà</span><input type="range" id="m3r" min="0" max="31" value="31" step="1" aria-label="Cắt theo tầng"></label>
   <div class="m3k" id="m3k" hidden></div>
   <div class="m3o" id="m3o" hidden></div>
  </div>
+ <div class="goi" id="goi2">Bấm vào một ô căn để xem giá</div>
+ <div class="mz" role="group" aria-label="Phóng to, thu nhỏ"><button data-mz="1.35" aria-label="Phóng to">+</button><button data-mz=".74" aria-label="Thu nhỏ">−</button></div>
  <button class="btn" id="bHien" aria-expanded="false">Chọn thông tin hiển thị</button>
   <div class="fbar">
   <div class="mode">
@@ -333,16 +481,16 @@ header{border-bottom:3px solid var(--gold)}.lay .chip{border-color:#ffffff38}
 <section class="guide" id="huong-dan" aria-labelledby="gH">
  <h2 id="gH">Hướng dẫn sử dụng</h2><button class="btn" id="bHd" aria-expanded="false">Mở hướng dẫn</button>
  <ul>
-  <li><b>Hai giao diện:</b> "Toà nhà 3D" để xem vị trí, view và vào trong mọi căn của tháp F1, F2 (không hiện giá). "Mặt bằng 2D" để xem giá và những căn đang bán. Trong căn: giữ chuột để đi thẳng, lăn chuột để tiến lùi, bấm vào chỗ muốn tới, kéo để ngó quanh. Trên điện thoại: chạm chỗ muốn tới, giữ ngón tay để đi thẳng.</li>
+  <li><b>Các phần của app:</b> chuyển bằng thanh nút, mọi phần nằm trong một khung hình. "Toà nhà 3D" để xem vị trí, view và vào trong mọi căn của tháp F1, F2 (không hiện giá). "Mặt bằng 2D" để xem giá và những căn đang bán. Trong căn: giữ chuột để đi thẳng, lăn chuột để tiến lùi, bấm vào chỗ muốn tới, kéo để ngó quanh. Trên điện thoại: chạm chỗ muốn tới, giữ ngón tay để đi thẳng.</li>
   <li><b>Xem căn đang bán:</b> ở Mặt bằng 2D, rê chuột vào một trục trên mặt bằng để xem nhanh các căn còn hàng; bấm vào trục để mở danh sách, giá từ thấp đến cao. Trên điện thoại: chạm một lần để xem nhanh (app tự phóng vào tháp đó), chạm lần nữa để mở danh sách.</li>
-  <li><b>Phóng to:</b> nút "Tháp F1", "Tháp F2" phía trên mặt bằng phóng riêng từng tháp. Lọc một toà thì mặt bằng tự phóng vào toà đó.</li>
+  <li><b>Phóng to:</b> nút "Tháp F1", "Tháp F2" phía trên mặt bằng phóng riêng từng tháp. Lăn chuột hoặc chụm hai ngón để phóng, kéo để di chuyển. Lọc một toà thì mặt bằng tự phóng vào toà đó.</li>
   <li><b>Thời hạn sở hữu:</b> tháp F1, F2 sở hữu lâu dài; tháp F3, F4 sở hữu 50 năm.</li>
   <li><b>Ký hiệu trên ô:</b> số trong vòng tròn là số căn còn hàng khớp bộ lọc. Giá chỉ hiện khi rê chuột hoặc bấm vào trục. Trục không có vòng tròn số là chưa có căn trong bảng hàng.</li>
   <li><b>Thanh toán:</b> chọn Tiến độ chuẩn, Vay HTLS hoặc TT sớm 95%. Giá trong khung xem nhanh, danh sách, đơn giá và bộ lọc giá đều đổi theo cách đang chọn.</li>
   <li><b>Ưu đãi riêng:</b> chọn voucher nếu khách đang có căn The Wisteria hoặc liền kề, biệt thự trong Hinode Royal Park, và tick từ chối bảo lãnh nếu khách đồng ý. Mặc định app không trừ hai khoản này.</li>
   <li><b>So giá nhiều trục:</b> bấm "Xem N căn khớp lọc" để mở danh sách căn ở mọi trục, giá thấp đến cao; "Chép danh sách" để gửi khách qua Zalo.</li>
   <li><b>Tìm mã căn:</b> trục có căn khớp nhấp nháy viền xanh; khi chỉ còn một căn khớp, app tự mở trục đó.</li>
-  <li><b>Thông tin hiển thị</b> (dưới mặt bằng): tick các trường muốn hiện. Công tắc bật là áp cho tất cả trục; tắt thì bấm một trục rồi tick để chọn riêng cho trục đó.</li>
+  <li><b>Thông tin hiển thị</b> (nút ở góc mặt bằng): tick các trường muốn hiện. Công tắc bật là áp cho tất cả trục; tắt thì bấm một trục rồi tick để chọn riêng cho trục đó.</li>
   <li class="qt"><b>Sửa dữ liệu:</b> bấm "Quản lý dữ liệu" ở cuối trang. Phải có mật khẩu mới thêm, sửa, xoá căn, dán bảng hàng hoặc đổi chính sách. Tải lại trang là app tự khoá, trừ khi đã tick nhớ trên máy. Muốn đổi thì mở khoá rồi bấm "Đổi mật khẩu sửa". Quên mật khẩu: mở Google Sheet của app, menu "Check căn", tạo link đặt lại. Người khác thấy thay đổi trong khoảng 2 phút hoặc khi tải lại trang.</li>
   <li class="qt"><b>Cập nhật bảng hàng mới:</b> mở file Excel của chủ đầu tư, sheet BANG HANG, bôi đen các dòng căn (từ cột STT tới cột cuối), chép rồi dán vào tab "Dán bảng hàng". Tick ô "Đây là toàn bộ bảng hàng" thì căn không còn trong bảng mới sẽ tự ẩn.</li>
   <li class="qt"><b>Chính sách giá:</b> khi chủ đầu tư đổi mức chiết khấu, sửa phần trăm ở tab "Chính sách", mọi giá tự tính lại.</li>
@@ -352,13 +500,13 @@ header{border-bottom:3px solid var(--gold)}.lay .chip{border-color:#ffffff38}
  </ul>
 </section>
 </main>
+<div class="lay" role="group" aria-label="Giao diện"><button class="chip" data-lay="ngang" aria-pressed="false">Ngang 16:9</button><button class="chip" data-lay="doc" aria-pressed="false">Dọc 9:16</button></div>
 
 <footer>
 <span class="fb"><span><b>Em Giáp 086.907.4386</b><br><a href="https://zalo.me/0869074386" target="_blank" rel="noopener">Nhắn Zalo hỏi căn</a></span></span>
 <span><span class="status" id="st">Đang tải dữ liệu…</span> <button class="btn" id="bAdmin" hidden>Quản lý dữ liệu</button></span>
 </footer>
 
-<button id="lenDau" hidden>↑ Lên đầu</button>
 <div class="tip" id="tip"></div>
 <div class="lb2" id="anhBox" role="dialog" aria-label="Ảnh chỉ căn"><div class="bar"><b id="anhMa"></b><span id="anhGhi"></span><a class="btn" id="anhMo" target="_blank" rel="noopener">Mở ảnh gốc</a><button class="btn" id="anhDong">Đóng</button></div><div class="khung"><img id="anhImg" alt=""></div></div>
 
@@ -369,8 +517,9 @@ header{border-bottom:3px solid var(--gold)}.lay .chip{border-color:#ffffff38}
   <form id="fm" class="fm">
    <label>Mã căn *<input type="text" name="ma" required placeholder="F2-1718"></label>
    <label>Diện tích thông thuỷ (m²)<input type="number" name="dt" step="0.1" min="0" placeholder="để trống: lấy theo trục"></label>
-   <label>Giá gồm VAT, sau ưu đãi CĐT (tỷ) *<input type="number" name="go" step="any" min="0" required placeholder="5.993"></label>
-   <label>Giá gốc CĐT gồm VAT (tỷ)<input type="number" name="goc" step="any" min="0" placeholder="6.413"></label>
+   <label>Giá niêm yết gồm VAT (tỷ) *, mục II.1 trên phiếu tính giá<input type="number" name="go" step="any" min="0" required placeholder="5.993"></label>
+   <label>Giá gốc trước ưu đãi CĐT (tỷ), cột cuối bảng hàng, không bắt buộc<input type="number" name="goc" step="any" min="0" placeholder="6.413"></label>
+   <p class="w tinh" id="fTinh"></p>
    <label class="w">Hướng ban công · view (tự theo trục)<input type="text" name="huong" readonly tabindex="-1" placeholder="Gõ mã căn để hiện" style="opacity:.75"></label>
    <label class="w">View ghi trong bảng hàng CĐT<input type="text" name="viewcdt" placeholder="VD: Nội khu che khuất vừa"></label>
    <label class="w">Ghi chú (chỉ hiện với người có quyền sửa)<textarea name="ghichu" rows="2" placeholder="VD: đang giữ chỗ. Không nên ghi tên, số điện thoại khách"></textarea></label>
@@ -648,9 +797,9 @@ const timMa=s=>{const q=gonMa(s);if(!q)return [];if(!MA3){MA3=[];for(const a of 
  return (dung.length?dung:t).sort((x,y)=>(y.toa===toa3)-(x.toa===toa3)||x.f-y.f)};
 const goiMa=()=>{const v=$('c3i').value,q=gonMa(v),L=q.length<2||/^F[12]?$/.test(q)?[]:timMa(v);$('c3s').innerHTML=q.length<2||/^F[12]?$/.test(q)?'':L.length?(L.length===2&&L[0].n===L[1].n?'<span style="align-self:center">Có ở cả hai tháp, chọn:</span>':'')+L.slice(0,8).map(x=>`<button type="button" data-ma3="${x.ma}" style="background:${AX[x.k].t==='3pn'?'#a08ee6':'#eda045'}">${x.ma}</button>`).join('')+(L.length>8?'<span style="align-self:center">Gõ thêm để thu hẹp</span>':''):'Không có mã căn này ở tháp F1, F2 (tầng 4–35, không có tầng 20).';return L};
 const vaoMa=x=>{$('c3s').innerHTML='';$('c3i').blur();chonCan3(x.k,x.f)};
-const hienThe=()=>{if(kieu!=='3d'||$('m3k').hidden)return;const r=$('m3k').getBoundingClientRect(),m=$('m3').getBoundingClientRect();if(r.top>=0&&r.bottom<=innerHeight)return;if(m.height<=innerHeight)$('m3').scrollIntoView({block:'start'});else $('m3k').scrollIntoView({block:'end'})};
-const danhDau=b=>document.querySelectorAll('[data-goc],[data-zoom]').forEach(n=>n.setAttribute('aria-pressed',n===b));
-const chonCan3=(k,f,bay=true)=>{can3=taoCan(k,f);$('c3i').value=can3.ma;$('c3s').innerHTML='';tang3=f;toa3=can3.toa;store.set('tfv-toa3',toa3);if(m3Cat&&f>m3Cat){m3Cat=0;$('m3r').value=31;$('m3tn').textContent='Cả toà';M3.cat(0)}dong3d();danhDau(null);if(bay&&M3)M3.toiCan(can3);hienThe()};
+const hienThe=()=>{return;if(kieu!=='3d'||$('m3k').hidden)return;const r=$('m3k').getBoundingClientRect(),m=$('m3').getBoundingClientRect();if(r.top>=0&&r.bottom<=innerHeight)return;if(m.height<=innerHeight)$('m3').scrollIntoView({block:'start'});else $('m3k').scrollIntoView({block:'end'})};
+const danhDau=b=>document.querySelectorAll('[data-goc]').forEach(n=>n.setAttribute('aria-pressed',n===b));
+const chonCan3=(k,f,bay=true)=>{can3=taoCan(k,f);if(trang!=='3d')moTrang('3d');if(document.body.classList.contains('doc'))document.querySelector('.c3d').open=false;$('c3i').value=can3.ma;$('c3s').innerHTML='';tang3=f;toa3=can3.toa;store.set('tfv-toa3',toa3);if(m3Cat&&f>m3Cat){m3Cat=0;$('m3r').value=31;$('m3tn').textContent='Cả toà';M3.cat(0)}dong3d();danhDau(null);if(bay&&M3)M3.toiCan(can3);hienThe()};
 const taiJs=u=>new Promise((ok,loi)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>loi(new Error(u));document.head.append(s)});
 let threeTai=null;const taiThree=()=>threeTai=threeTai||(async()=>{const g='https://cdn.jsdelivr.net/npm/three@0.147.0/';await taiJs(g+'build/three.min.js');await taiJs(g+'examples/js/controls/OrbitControls.js')})().catch(e=>{threeTai=null;throw e});
 // ---- layout 3D trong căn (can_ho_3d.js) ----
@@ -695,6 +844,16 @@ async function napM3(){
    onQuay:a=>{$('m3b').firstChild.style.transform='rotate('+a+'rad)'},onThoat:()=>the3d()});
  $('m3w').hidden=true;return M3
 }
+// ---- trang chủ và các phần: đổi trong một khung hình, không cuộn trang ----
+let trang='nha';const TR=['nha','3d','2d','gia','hd'];
+async function moTrang(t,luu=true){
+ if(!TR.includes(t))t='nha';const cu=trang;trang=t;const B=document.body.classList;TR.forEach(x=>B.toggle('t-'+x,x===t));B.remove('loc');hideSheet();
+ document.querySelectorAll('#dh [data-trang]').forEach(b=>b.setAttribute('aria-current',b.dataset.trang===t?'page':'false'));
+ if(luu&&cu!==t)try{history.pushState({trang:t},'')}catch(e){}
+ if(t==='3d')await doiKieu('3d',false);else if(t==='2d')doiKieu('2d',false);else if(t==='gia')drawReport();
+}
+addEventListener('popstate',e=>{if($('ch3').open)$('ch3').close();moTrang(e.state&&e.state.trang||'nha',false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-trang]');if(b)moTrang(b.dataset.trang)});
 async function doiKieu(k,luu=true){
  kieu=k;document.body.classList.toggle('k3',k==='3d');if(luu)store.set('tfv-kieu',k);if(M3&&k!=='3d'&&M3.dangView)M3.thoatView(true);veChon();$('m3').hidden=k!=='3d';$('map').style.display=k==='3d'?'none':'';
  document.querySelectorAll('[data-kieu]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kieu===k));
@@ -704,7 +863,7 @@ async function doiKieu(k,luu=true){
  try{
   await napM3();
   $('m3w').hidden=true;dong3d();if(can3)M3.toiCan(can3);
- }catch(e){m3Tai=null;$('m3wt').textContent='Máy này chưa mở được mô hình 3D, đang dùng mặt bằng 2D.';setTimeout(()=>{if(kieu==='3d'&&!M3)doiKieu('2d',false)},1600)}
+ }catch(e){m3Tai=null;$('m3wt').textContent='Máy này chưa mở được mô hình 3D, đang dùng mặt bằng 2D.';setTimeout(()=>{if(trang==='3d'&&!M3)moTrang('2d')},1600)}
 }
 const VB={all:'-221 -549 1492 1991',F1:'150 775 880 530',F2:'-20 -15 690 877'};
 const pill=(x,y,t)=>`<rect x="${x-78}" y="${y-24}" width="156" height="42" fill="#0e3a40"/><rect x="${x-78}" y="${y+14}" width="156" height="4" fill="#df8a35"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${t}</text>`;
@@ -743,9 +902,12 @@ const BASE=DEFS+strip(-217,-100,38,1050,'HƯỚNG HỒ TRUNG TÂM',true,'#24708c
  +['590,-300','920,415'].map(s=>{const [x,y]=s.split(',');return `<text x="${x}" y="${y-14}" text-anchor="middle" font-size="36" font-weight="800" class="mt2">F3 / F4</text><text x="${x}" y="${+y+18}" text-anchor="middle" font-size="25" font-weight="800" class="s50">Sở hữu 50 năm</text><text x="${x}" y="${+y+46}" text-anchor="middle" font-size="21" font-weight="500" class="mt2">chưa có hàng</text>`}).join('')
  +CORES.map(core).join('')+pill(318,260,'THÁP F2')+pill(790,1012,'THÁP F1')
  +`<g transform="translate(1140 -105)"><g class="mt2"><circle r="38" fill="none" stroke="#9db4bd" stroke-width="2"/><path d="M0-38L9 0H-9Z" fill="#d0342c"/><path d="M0 38L9 0H-9Z" class="cs"/><text x="0" y="68" text-anchor="middle" font-size="26" font-weight="800">Bắc ↑</text></g></g>`;
+let vbZ='',vb=null;const datVB=()=>$('map').setAttribute('viewBox',vb.join(' '));
+const phongVB=(k,cx,cy)=>{const m=$('map').getScreenCTM();if(!m)return;const p=cx===undefined?{x:vb[0]+vb[2]/2,y:vb[1]+vb[3]/2}:new DOMPoint(cx,cy).matrixTransform(m.inverse()),w=Math.max(260,Math.min(2600,vb[2]/k)),q=w/vb[2];vb=[p.x-(p.x-vb[0])*q,p.y-(p.y-vb[1])*q,w,vb[3]*q];datVB()};
+const thapCoHang=()=>{const n=t=>units.filter(u=>!u.ban&&u.toa===t).length,a=n('F1'),b=n('F2');return a||b?(a>b?'F1':'F2'):'all'};
 function drawMap(){
- const g=byAxis(),z=zoom||(G.toa.size===1?[...G.toa][0]:'all');
- $('map').setAttribute('viewBox',VB[z]);
+ const g=byAxis(),z=zoom||(G.toa.size===1?[...G.toa][0]:thapCoHang());
+ if(z!==vbZ){vbZ=z;vb=VB[z].split(' ').map(Number)}datVB();
  document.querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.zoom===z));
  let s=BASE;
  for(const k in AX){
@@ -770,23 +932,24 @@ function line(u){
  if(sh.has('bien')&&u.goCu&&u.goCu!==u.go)p.push(`<span class="${u.go<u.goCu?'dn':'up'}">${u.go<u.goCu?'↓ giảm':'↑ tăng'} từ ${fmtG(priceOf({...u,go:u.goCu}))}${u.ngayDoi?' ('+esc(vnDate(u.ngayDoi))+')':''}</span>`);
  if(sh.has('tang'))p.push('Tầng <b>'+esc(u.tang)+'</b>');
  if(sh.has('dt')&&dtOf(u))p.push('<b>'+fmtA(dtOf(u))+' m²</b>');
- if(sh.has('huong')&&huongOf(u))p.push('BC '+esc(huongOf(u)));
+ if(sh.has('huong')&&huongOf(u))p.push('ban công '+esc(huongOf(u)));
  if(sh.has('view')&&viewOf(u))p.push('view '+esc(viewOf(u)));
  if(sh.has('viewcdt')&&u.viewcdt)p.push('CĐT ghi: '+esc(u.viewcdt));
  if(sh.has('ghichu')&&canEdit===true&&String(u.ghichu||'').trim())p.push('Ghi chú: '+esc(u.ghichu));
  if(sh.has('capnhat')&&u.capnhat)p.push('cập nhật '+esc(vnDate(u.capnhat)));
  let s=p.join(' · ');
  if(sh.has('nguon')&&KEY&&u.src)s+=(s?' ':'')+'<span class="src">('+esc(u.src)+')</span>';
- if(sh.has('anh')&&okUrl(u.anh))s+=` · <a href="${esc(u.anh)}" target="_blank" rel="noopener" data-anh="${esc(u.id)}">Ảnh chỉ căn</a>${anhCu(u)?' (ảnh giá cũ)':''}`;
+ if(sh.has('anh')&&okUrl(u.anh))s+=`<i class="ng"></i><a href="${esc(u.anh)}" target="_blank" rel="noopener" data-anh="${esc(u.id)}">Ảnh chỉ căn</a>${anhCu(u)?' (ảnh giá cũ)':''}`;
  return s;
 }
+const sh2=u=>fieldsFor(u.toa+'-'+u.truc).has('anh')&&okUrl(u.anh);
 function drawList(){$('bCh3').hidden=true;
  const g=byAxis();let L;
  const nAll=units.filter(match).length;$('bFind').textContent=showAll?'Đóng danh sách khớp lọc':'Xem '+nAll+' căn khớp lọc';$('bFind').setAttribute('aria-pressed',showAll);if(!units.length&&!showAll)$('bFind').textContent=$('st').textContent;
  if(sel){
   const a=AX[sel];L=g[sel]||[];
   $('pT').textContent='Trục '+sel;$('bCh3').dataset.ch3=sel;$('bCh3').hidden=false;
-  $('pS').textContent=T[a.t][0]+' · '+'BC '+a.huong+' · view '+a.view+' · '+L.length+' căn khớp bộ lọc · giá '+CSN[cs];
+  $('pS').textContent=T[a.t][0]+' · '+'ban công '+a.huong+' · view '+a.view+' · '+L.length+' căn khớp bộ lọc · giá '+CSN[cs];
   $('bAll').hidden=false;$('bCopy').hidden=false;
  }else if(showAll){
   // chỉ mở khi anh bấm "Xem N căn khớp lọc"
@@ -796,11 +959,11 @@ function drawList(){$('bCh3').hidden=true;
   $('bAll').hidden=false;$('bCopy').hidden=false;
  }else{
   // danh sách tất cả căn chạy ngầm: không hiện, chỉ dùng cho số đếm trên mặt bằng
-  $('list').innerHTML='';
+  $('list').innerHTML=units.length?`<ol class="cach"><li><b>Lọc</b> theo số phòng, giá, tầng ở cột bên trái.</li><li><b>Bấm một ô căn</b> trên mặt bằng. Số trong vòng tròn là số căn đang bán ở vị trí đó.</li><li><b>Xem giá</b>, ảnh chỉ căn và vị trí trên toà 3D.</li></ol><button class="btn pri" data-tatca>Xem tất cả ${units.filter(match).length} căn, giá thấp đến cao</button>`:'';
   if(document.body.classList.contains('ngang')){
    // giao diện ngang: giữ cột bên phải để mặt bằng không co giãn khi bấm trục
    document.querySelector('.panel').hidden=false;document.querySelector('.row2').classList.remove('nosel');
-   $('pT').textContent='Chưa chọn trục';$('pS').textContent='Bấm một trục trên mặt bằng để xem các căn còn hàng.';
+   $('pT').textContent='Chọn căn';$('pS').textContent='';
    $('bAll').hidden=true;$('bCopy').hidden=true;
   }else{
    document.querySelector('.panel').hidden=true;document.querySelector('.row2').classList.add('nosel');
@@ -809,7 +972,7 @@ function drawList(){$('bCh3').hidden=true;
  }
  document.querySelector('.panel').hidden=false;document.querySelector('.row2').classList.remove('nosel');
  const sold=(sel&&adminOn)?units.filter(u=>u.ban&&u.toa+'-'+u.truc===sel):[];
- $('list').innerHTML=L.concat(sold).map(u=>`<div data-id="${esc(u.id)}" class="it${u.ban?' sold':''}${u.id===hitRow?' hit':''}"><span class="ma">${esc(u.ma)}${u.ban?' · đã ẩn':''}</span><span class="gia">${px(u)}</span><span class="ds">${line(u)}${u.ban?'':` · <a href="#" data-len3="${esc(u.id)}">Xem trên toà 3D</a>`}</span>${adminOn?`<button class="btn ed" data-ed="${esc(u.id)}">Sửa</button>`:''}</div>`).join('')||`<div class="empty">${units.length?(G.q?'Không có căn nào khớp. Căn này có thể đã bán hoặc chưa mở bán, anh chị nhắn Em Giáp để hỏi.':'Không có căn nào khớp. Thử bớt bộ lọc.'):'Chưa có dữ liệu.'}</div>`;
+ $('list').innerHTML=L.concat(sold).map(u=>`<div data-id="${esc(u.id)}" class="it${u.ban?' sold':''}${u.id===hitRow?' hit':''}"><span class="ma">${esc(u.ma)}${u.ban?' · đã ẩn':''}</span><span class="gia">${px(u)}</span><span class="ds">${line(u)}${u.ban?'':`${sh2(u)?'':'<i class="ng"></i>'}<a href="#" data-len3="${esc(u.id)}">Xem trên toà 3D</a>`}</span>${adminOn?`<button class="btn ed" data-ed="${esc(u.id)}">Sửa</button>`:''}</div>`).join('')||`<div class="empty">${units.length?(G.q?'Không có căn nào khớp. Căn này có thể đã bán hoặc chưa mở bán, anh chị nhắn Em Giáp để hỏi.':'Không có căn nào khớp. Thử bớt bộ lọc.'):'Chưa có dữ liệu.'}</div>`;
 }
 // trường thông tin: chung (shown) hoặc riêng từng trục (SA[k])
 const SA={};for(const [k,v] of Object.entries(store.get('tfv-sa',{})))if(Array.isArray(v))SA[k]=new Set(v);
@@ -844,6 +1007,7 @@ function syncUI(){
  $('fScope').textContent=allMode?'':(sel?(SA[sel]?'Đang chọn riêng cho trục '+sel:'Trục '+sel+' đang theo lựa chọn chung'):'Chưa chọn trục');
  $('fClear').hidden=!(!allMode&&sel&&SA[sel]);
  $('bPw').hidden=!(KEY&&canEdit!==false);
+ {const n=[f.toa.size,f.loai.size,f.q,f.min!==''||f.max!=='',f.tmin!==''||f.tmax!=='',f.huong,f.khu.size,vc,bl].filter(Boolean).length;$('bLoc').textContent=n?'Bộ lọc ('+n+')':'Bộ lọc'}
  if(!document.querySelector('.filters').classList.contains('mo')){const n=[f.min!==''||f.max!=='',f.tmin!==''||f.tmax!=='',f.huong,f.khu.size,vc,bl].filter(Boolean).length;$('bThem').textContent=n?'Thêm bộ lọc (đang dùng '+n+')':'Thêm bộ lọc: giá, tầng, hướng, ưu đãi'}
 }
 function render(){syncUI();drawMap();drawList();drawFields()}
@@ -866,7 +1030,6 @@ inp('gMin','min');inp('gMax','max');inp('tMin','tmin');inp('tMax','tmax');inp('f
 $('fReset').onclick=()=>{Object.assign(G,mk());sel=null;hitRow=null;showAll=false;zoom=null;render()};
 const moGon=(nut,o,mo,dong)=>{$(nut).onclick=()=>{const m=document.querySelector(o).classList.toggle('mo');$(nut).textContent=m?dong:mo;$(nut).setAttribute('aria-expanded',m);syncUI()}};
 let tuMo=false;moGon('bThem','.filters',$('bThem').textContent,'Thu gọn bộ lọc');moGon('bHien','.mapbox',$('bHien').textContent,'Thu gọn thông tin hiển thị');moGon('bHd','.guide','Mở hướng dẫn','Thu gọn hướng dẫn');
-$('lenDau').onclick=()=>scrollTo({top:0,behavior:'smooth'});addEventListener('scroll',()=>{$('lenDau').hidden=scrollY<innerHeight*1.5||!!tipK},{passive:true});
 $('fClear').onclick=()=>{delete SA[sel];saveSA();render()};
 $('fMode').onclick=()=>{allMode=!allMode;store.set('tfv-all',allMode);render()};
 $('fields').addEventListener('change',e=>{
@@ -879,19 +1042,27 @@ $('fields').addEventListener('change',e=>{
 });
 // giao diện ngang 16:9 / dọc 9:16
 let giaoDien=store.get('tfv-lay',innerWidth<innerHeight?'doc':'ngang');
-const setLay=v=>{giaoDien=v;document.body.classList.toggle('doc',v==='doc');document.body.classList.toggle('ngang',v==='ngang');document.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===v));store.set('tfv-lay',v);try{drawMap();drawList()}catch(e){}};
-if(innerWidth<=600){document.body.classList.add('doc');document.body.classList.remove('ngang')}else setLay(giaoDien);
-document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){zoom=b.dataset.zoom;drawMap();if(kieu==='3d'&&M3){M3.goc(zoom);danhDau(b)}}});
-document.querySelector('.chonk').addEventListener('click',e=>{const b=e.target.closest('[data-kieu]');if(b)doiKieu(b.dataset.kieu)});
+const setLay=v=>{giaoDien=v;document.body.classList.toggle('doc',v==='doc');document.body.classList.toggle('ngang',v==='ngang');document.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===v));document.querySelector('.c3d').open=v==='ngang';if(luuLay)store.set('tfv-lay',v);try{drawMap();drawList()}catch(e){}};let luuLay=false;
+const hep=()=>innerWidth<=760&&innerWidth<innerHeight*1.2;let daHep=hep();setLay(daHep?'doc':giaoDien);addEventListener('resize',()=>{const b=hep();if(b!==daHep){daHep=b;setLay(b?'doc':store.get('tfv-lay',innerWidth<innerHeight?'doc':'ngang'))}});
+document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){zoom=b.dataset.zoom;vbZ='';drawMap();if(kieu==='3d'&&M3){M3.goc(zoom);danhDau(b)}}});
+$('bLoc').onclick=()=>document.body.classList.add('loc');$('bLocX').onclick=()=>document.body.classList.remove('loc');
+document.querySelector('.mz').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(b)phongVB(+b.dataset.mz)});
+let keoMap=false;{const m=$('map'),P=new Map();let c0=null;
+ m.addEventListener('wheel',e=>{e.preventDefault();tip.style.display='none';phongVB(e.deltaY<0?1.15:.87,e.clientX,e.clientY)},{passive:false});
+ m.addEventListener('pointerdown',e=>{if(!P.size)keoMap=false;P.set(e.pointerId,[e.clientX,e.clientY]);c0=[e.clientX,e.clientY]});
+ m.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a)return;const s=m.getScreenCTM().a;
+  if(P.size===2){const [b]=[...P].filter(x=>x[0]!==e.pointerId).map(x=>x[1]),d=Math.hypot(a[0]-b[0],a[1]-b[1]),d2=Math.hypot(e.clientX-b[0],e.clientY-b[1]);keoMap=true;if(d>10)phongVB(d2/d,(e.clientX+b[0])/2,(e.clientY+b[1])/2)}
+  else{if(!keoMap&&Math.hypot(e.clientX-c0[0],e.clientY-c0[1])<8)return;if(!keoMap){keoMap=true;try{m.setPointerCapture(e.pointerId)}catch(_){}}tip.style.display=tipK?'block':'none';vb[0]-=(e.clientX-a[0])/s;vb[1]-=(e.clientY-a[1])/s;datVB()}
+  P.set(e.pointerId,[e.clientX,e.clientY])});
+ const h=e=>P.delete(e.pointerId);addEventListener('pointerup',h);addEventListener('pointercancel',h)}
 document.querySelector('.can3').addEventListener('click',e=>{const t=e.target.closest('[data-t3]'),c=e.target.closest('[data-c3]');if(t){toa3=t.dataset.t3;store.set('tfv-toa3',toa3);veChon();if(M3)M3.goc(toa3)}else if(c)chonCan3(c.dataset.c3,tang3)});
 $('c3i').addEventListener('input',goiMa);$('c3i').addEventListener('focus',e=>e.target.select());
 const xemMa=()=>{const L=goiMa(),q=gonMa($('c3i').value);if(L.length===1||L.length&&L[0].g===q)return vaoMa(L[0]);if(!q||/^F?[12]?$/.test(q))$('c3s').textContent=q?'Gõ thêm tầng và trục, ví dụ F1-1815.':'Gõ mã căn trước, ví dụ F1-1815 hoặc 1815.';else if(L.length>2)$('c3s').insertAdjacentHTML('afterbegin','<span style="flex:1 0 100%">Bấm vào mã căn muốn xem:</span>');if(!L.length)$('c3i').focus()};
 $('c3m').addEventListener('submit',e=>e.preventDefault());$('c3x').addEventListener('click',xemMa);$('c3i').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();xemMa()}});
-if(innerWidth>900)document.querySelector('.c3d').open=true;
 $('c3s').addEventListener('click',e=>{const b=e.target.closest('[data-ma3]');if(b)vaoMa(timMa(b.dataset.ma3)[0])});
 $('c3f').addEventListener('change',e=>{tang3=+e.target.value;if(can3&&can3.toa===toa3)chonCan3(can3.k,tang3)});
 // qua lại giữa hai giao diện: 3D bấm "xem giá" sang 2D, 2D bấm "Xem trên toà 3D"
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gia]'),t=e.target.closest('[data-len3]');if(g){const u=units.find(x=>x.id===g.dataset.gia);if(!u)return;doiKieu('2d');sel=u.toa+'-'+u.truc;hitRow=u.id;showAll=false;render();toPanel()}else if(t){e.preventDefault();const u=units.find(x=>x.id===t.dataset.len3);if(!u)return;doiKieu('3d').then(()=>{if(M3)chonCan3(u.toa+'-'+u.truc,tangSo(u.tang))});document.querySelector('.chonk').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gia]'),t=e.target.closest('[data-len3]');if(g){const u=units.find(x=>x.id===g.dataset.gia);if(!u)return;moTrang('2d');sel=u.toa+'-'+u.truc;hitRow=u.id;showAll=false;render();toPanel()}else if(t){e.preventDefault();const u=units.find(x=>x.id===t.dataset.len3);if(!u)return;moTrang('3d').then(()=>{if(M3)chonCan3(u.toa+'-'+u.truc,tangSo(u.tang))})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ch3],[data-360]');if(b)b.dataset.ch3?moCan(b.dataset.ch3,b.dataset.ma,b.dataset.f):mo360(b.dataset[360])});
 for(const n of document.querySelectorAll('[data-phim]')){const k=n.dataset.phim,t=()=>C3&&C3.phim(k,0);n.addEventListener('pointerdown',e=>{e.preventDefault();try{n.setPointerCapture(e.pointerId)}catch(_){}C3&&C3.phim(k,1)});for(const v of['pointerup','pointercancel','lostpointercapture'])n.addEventListener(v,t);n.addEventListener('contextmenu',e=>e.preventDefault())}
 $('ch3x').addEventListener('click',()=>$('ch3').close());
@@ -900,14 +1071,13 @@ $('m3g').addEventListener('click',e=>{const b=e.target.closest('[data-goc]');if(
 $('m3r').addEventListener('input',e=>{if(!M3)return;const v=+e.target.value;m3Cat=v>=31?0:M3.tang[v];$('m3tn').textContent=m3Cat?'Tầng '+M3.tenTang(m3Cat):'Cả toà';if(M3.dangView)M3.thoatView();M3.cat(m3Cat)});
 $('m3k').addEventListener('click',e=>{const b=e.target.closest('[data-m3]');if(!b||!M3)return;const u=can3,v=M3.dangView;
  if(b.dataset.m3==='view'&&u)M3.viewTu(u);else if(b.dataset.m3==='xoay'&&v)M3.viewTu(u,v.n+1);else if(b.dataset.m3==='ra')M3.thoatView();else if(b.dataset.m3==='dong'){can3=null;$('c3i').value='';dong3d()}the3d()});
-doiKieu(store.get('tfv-kieu','3d'),false);
-document.querySelector('.lay').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(b)setLay(b.dataset.lay)});
+document.querySelector('.lay').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(b){luuLay=true;setLay(b.dataset.lay);luuLay=false}});
 $('bAll').onclick=()=>{sel=null;showAll=false;hitRow=null;render()};
 $('bFind').onclick=()=>{showAll=!showAll;sel=null;hitRow=null;render();if(showAll)toPanel()};
 
 // ---- mặt bằng: bấm + rê chuột ----
 // khi danh sách nằm dưới mặt bằng và đang khuất màn hình thì tự cuộn tới
-const toPanel=()=>{const p=document.querySelector('.panel'),r=p.getBoundingClientRect();if(r.top>innerHeight-120||r.bottom<60)p.scrollIntoView({behavior:'smooth',block:'start'})};
+const toPanel=()=>{document.body.classList.remove('loc');$('list').scrollTop=0};
 const pick=(k,force)=>{sel=(!force&&sel===k)?null:k;showAll=false;hitRow=null;render();if(sel)toPanel()};
 const tip=$('tip');
 const tipHTML=k=>{const a=AX[k],L=byAxis()[k]||[];return `<h3>Trục ${k} · ${T[a.t][0]}</h3><div class="s">${fmtA(a.dt)} m² · ${L.length?L.length+' căn còn hàng':'chưa có căn khớp bộ lọc'}${!allMode&&SA[k]?' · hiển thị riêng':''}</div>`+
@@ -918,15 +1088,15 @@ const showSheet=k=>{tipK=k;tip.classList.add('sheet');tip.style.left=tip.style.t
 $('map').addEventListener('pointerdown',e=>{lastPT=e.pointerType||'mouse'});
 $('map').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')lastPT='mouse'});
 $('map').addEventListener('click',e=>{
- const g=e.target.closest('.u');if(!g)return;const k=g.dataset.k;
- if(lastPT==='touch'||lastPT==='pen'){if(tipK!==k){const pt=innerWidth<=600&&$('map').getAttribute('viewBox')===VB.all;if(pt)zoom=AX[k].toa;showSheet(k);if(pt)drawMap();$('lenDau').hidden=true;document.querySelector('.zoom').scrollIntoView({block:'start'});return}hideSheet();pick(k,true);return}
+ const g=e.target.closest('.u');if(!g||keoMap)return;const k=g.dataset.k;
+ if(lastPT==='touch'||lastPT==='pen'){if(tipK!==k){const pt=vbZ==='all'&&vb.join(' ')===VB.all;if(pt)zoom=AX[k].toa;showSheet(k);if(pt)drawMap();return}hideSheet();pick(k,true);return}
  pick(k);
 });
 tip.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const k=o.dataset.open;hideSheet();pick(k,true)}else if(e.target.closest('[data-x]'))hideSheet()});
 document.addEventListener('pointerdown',e=>{if(tipK&&!e.target.closest('#tip')&&!e.target.closest('#map'))hideSheet()});
 $('map').addEventListener('keydown',e=>{const g=e.target.closest('.u');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k)}});
 $('map').addEventListener('mousemove',e=>{
- if(lastPT!=='mouse'||tipK)return;
+ if(lastPT!=='mouse'||tipK||e.buttons)return;
  const g=e.target.closest('.u');if(!g){tip.style.display='none';return}
  tip.innerHTML=tipHTML(g.dataset.k);
  tip.style.display='block';
@@ -1035,6 +1205,9 @@ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ov.classList.remove('on');ovK.classList.remove('on')}});
 const srcLocked=()=>!!cfg&&!KEY;
 const pubOk=()=>!!(cfg&&cfg.pub&&crypto.subtle);
+const tinhThu=()=>{const e=fm.elements,p=parseMa(e.ma.value),go=parseFloat(e.go.value),dt=parseFloat(e.dt.value)||0;
+ $('fTinh').textContent=p&&go>0?'Tổng giá sau chiết khấu, so với mục II.4: '+Object.keys(CSN).map(m=>CSN[m]+' '+fmtG(priceOf({...p,go,dt},m))).join(' · ')+'. '+(vc||bl?'Đang tính cả ưu đãi riêng đã chọn ở bộ lọc.':'Chưa trừ voucher và chiết khấu từ chối bảo lãnh; chọn ở bộ lọc nếu phiếu có.'):''};
+fm.addEventListener('input',tinhThu);
 function openForm(u){
  editId=u?u.id:null;fm.reset();$('fMsg').textContent='';$('bDel').hidden=!u;$('bDel').textContent='Xoá căn';
  $('dT').textContent=u?'Sửa căn '+u.ma:'Thêm căn';
@@ -1044,7 +1217,7 @@ function openForm(u){
  fm.elements.huong.value=u?huongOf(u)+' · '+viewOf(u):'';
  fm.elements.nguon.disabled=srcLocked()&&!pubOk();
  if(srcLocked()){fm.elements.nguon.value='';fm.elements.nguon.placeholder=!pubOk()?'Mở khoá nguồn để xem / sửa':(u&&u.nguonEnc?'Đã có nguồn (ẩn) · để trống là giữ nguyên':'Tên nguồn (sẽ được khoá lại)')}
- tab('form');ov.classList.add('on');fm.elements.ma.focus();
+ tinhThu();tab('form');ov.classList.add('on');fm.elements.ma.focus();
 }
 // mở quyền sửa xong thì vào khu quản lý; khoá lại thì ẩn hết nút sửa
 let wantForm=false,choSua=null;
@@ -1123,7 +1296,7 @@ $('pTxt').addEventListener('input',()=>{
  parsed=parsePaste($('pTxt').value);
  const nguon=$('pNguon').value.trim()||'Bảng hàng CĐT';
  $('pPrev').hidden=!parsed.length;
- $('pPrev').innerHTML='<table><tr><th>Mã</th><th>Giá gồm VAT</th><th>Giá gốc</th><th>DT</th><th></th></tr>'+parsed.map(r=>{
+ $('pPrev').innerHTML='<table><tr><th>Mã</th><th>Giá niêm yết (II.1)</th><th>Giá gốc trước ưu đãi</th><th>DT</th><th></th></tr>'+parsed.map(r=>{
   const ex=findEx(r,nguon);
   return `<tr><td>${esc(r.ma)}</td><td>${fmtG(r.go)}</td><td>${r.goc?fmtG(r.goc):''}</td><td>${esc(r.dt??'')}</td><td>${ex?(ex.go===r.go?'giữ giá':'đổi từ '+fmtG(ex.go)):'mới'}</td></tr>`}).join('')+'</table>';
  $('pMsg').textContent=pasteLocked()?'Cần mở khoá nguồn trước khi nhập bảng.':(parsed.length?'Đọc được '+parsed.length+' căn.':'Chưa đọc được dòng nào (cần có cột mã căn dạng F2-1718).');
@@ -1191,7 +1364,7 @@ const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const dm=s=>s.slice(8,10)+'/'+s.slice(5,7);
 function days(){if(!range)return hist;const cut=new Date();cut.setHours(0,0,0,0);cut.setDate(cut.getDate()-range);return hist.filter(d=>pd(d.ngay)>=cut)}
 function drawChart(D,G2){
- const svg=$('chart'),W=svg.clientWidth||700,H=300,P={l:58,r:16,t:22,b:28};
+ const svg=$('chart'),W=svg.clientWidth||700,H=Math.max(220,svg.clientHeight||300),P={l:58,r:16,t:22,b:28};
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const S=G2.map(g=>({g,pts:D.map(d=>({d:d.ngay,o:val(d,g[0])})).filter(p=>p.o)}));
  const all=S.flatMap(s=>s.pts.map(p=>p.o.v));
@@ -1236,7 +1409,13 @@ document.querySelector('.rep').addEventListener('click',e=>{
 });
 const ro=new ResizeObserver(()=>drawChart(days(),GRP.filter(g=>rg.has(g[0]))));ro.observe($('chart'));
 
-render();drawReport();
+$('list').addEventListener('click',e=>{if(e.target.closest('[data-tatca]'))$('bFind').click()});
+for(const [o,g] of [['m3v','goi3'],['map','goi2']]){if(store.get('tfv-'+g,0))$(g).hidden=true;$(o).addEventListener('pointerup',()=>{$(g).hidden=true;store.set('tfv-'+g,1)})}
+$('bQuanh').onclick=()=>{const m=$('m3g').classList.toggle('mo');$('bQuanh').setAttribute('aria-expanded',m)};
+$('nhF').addEventListener('submit',e=>{e.preventDefault();const q=gonMa($('nhI').value),L=q.length<2||/^F[12]?$/.test(q)?[]:timMa(q);if(L.length===1||L.length&&L[0].g===q){$('nhL').textContent='';$('nhI').blur();moTrang('3d').then(()=>{if(M3)vaoMa(L[0])});return}
+ $('nhL').innerHTML=L.length?'Chọn căn: '+L.slice(0,4).map(x=>`<button type="button" data-nhm="${x.ma}">${x.ma}</button>`).join(''):q?'Không có mã này ở tháp F1, F2. Mã đúng có dạng F2-1718.':'Gõ mã căn, ví dụ F2-1718.'});
+$('nhL').addEventListener('click',e=>{const b=e.target.closest('[data-nhm]');if(b){$('nhI').value=b.dataset.nhm;$('nhF').requestSubmit()}});
+render();drawReport();moTrang('nha',false);
 
 (async()=>{
  const c=window.claude;
@@ -1246,7 +1425,7 @@ render();drawReport();
  const timer=setTimeout(()=>{$('st').textContent='Chưa kết nối được dữ liệu, có thể chưa phải bản mới nhất.';drawList()},10000);
  db.collection('can').onSnapshot(async s=>{
   units=s.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.toa&&AX[u.toa+'-'+u.truc]&&typeof u.go==='number');reprice();
-  if(!s.metadata.fromCache){clearTimeout(timer);unitsOk=true;autoSnap();const last=units.map(u=>u.capnhat||'').sort().pop();$('st').textContent=units.filter(u=>!u.ban).length+' căn còn hàng'+(last?' · cập nhật '+vnDate(last):'')}
+  if(!s.metadata.fromCache){clearTimeout(timer);unitsOk=true;autoSnap();const last=units.map(u=>u.capnhat||'').sort().pop();$('st').textContent=units.filter(u=>!u.ban).length+' căn còn hàng'+(last?' · cập nhật '+vnDate(last):'');const nb=units.filter(u=>!u.ban).length;$('nhC').textContent=nb?nb+' căn đang bán, chọn căn và xem giá':'Chọn căn đang bán và xem giá'}
   await decryptAll();fillSelects();render();
  },e=>{clearTimeout(timer);$('st').textContent='Mất kết nối dữ liệu ('+e.code+').'});
  db.doc('cfg/khoa').onSnapshot(async s=>{
